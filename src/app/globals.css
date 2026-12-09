@@ -1,26 +1,725 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Typefaces mirrored from the reference build (framerusercontent). */
+@font-face {
+  font-family: "PP Writer";
+  src: url("/fonts/PPWriter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Writer";
+  src: url("/fonts/PPWriter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Writer Book";
+  src: url("/fonts/PPWriter-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Writer Text";
+  src: url("/fonts/PPWriterText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Mori";
+  src: url("/fonts/PPMori-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Mori";
+  src: url("/fonts/PPMori-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Million Feeling";
+  src: url("/fonts/MillionFeeling-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-rum: #f7f6f1;
+  --color-rum-deep: #edece4;
+  --color-mist: #f6e5e0;
+  --color-cream: #fffdfa;
+  --color-eastbay: #750505;
+  --color-eastbay-deep: #560303;
+  --color-eastbay-ink: #3a0404;
+  --color-lilac: #c98f84;
+  --color-lilac-deep: #a4685d;
+  --font-display: "PP Writer";
+  --font-book: "PP Writer Book";
+  --font-text: "PP Writer Text";
+  --font-body: "PP Writer";
+  --font-mono: "PP Mori";
+  --font-label: "PP Mori";
+  --font-hand: "Million Feeling";
+  --font-deva: var(--font-devanagari);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--color-rum);
+    color: var(--color-eastbay);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-eastbay);
+    color: var(--color-rum);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-eastbay);
+    outline-offset: 3px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-rum); }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-eastbay) 60%, transparent);
+    border-radius: 999px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.shell {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 3.5rem);
 }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.display-soft {
+  font-family: var(--font-book);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+
+.display-book {
+  font-family: var(--font-book);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.mono-label {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------------
+   Work plate — a full-bleed sky pinned behind five project stamps.
+   The stamps begin stacked dead centre and fan out over the first
+   1200px of pinned scroll (linear, measured off the reference).
+   Two arrangements, both measured: >=1440 a single row of five on a
+   280px pitch with 264px stamps; below that the 3-over-2
+   constellation of 222 x 276 stamps at ±240 / ±120 x, ±150 y.
+   --------------------------------------------------------------- */
+.stamp-scene {
+  --p: 0;
+  position: relative;
+  /* 1200px of fan-out plus 300px of hold before the plate releases */
+  height: calc(100vh + 1500px);
+  margin-top: 17.27vw;
+}
+
+.stamp-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stamp-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 82%;
+}
+
+.stamp-stage {
+  position: relative;
+  width: 87.5%;
+  aspect-ratio: 1120 / 612;
+  container-type: inline-size;
+}
+
+.stamp-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19.82cqw;
+  aspect-ratio: 222 / 276;
+  /* slot offset × scroll progress — 0 leaves them stacked on centre */
+  translate: calc(-50% + var(--fx) * var(--p))
+    calc(-50% + var(--fy) * var(--p));
+  will-change: translate;
+}
+
+/* 3-over-2: into / juspay / chai on top, era / smartbeans below */
+.stamp--into { --fx: -21.43cqw; --fy: -13.39cqw; }
+.stamp--juspay { --fx: 0cqw; --fy: -13.39cqw; }
+.stamp--chai { --fx: 21.43cqw; --fy: -13.39cqw; }
+.stamp--era { --fx: -10.71cqw; --fy: 13.39cqw; }
+.stamp--smartbeans { --fx: 10.71cqw; --fy: 13.39cqw; }
+
+.stamp-img {
+  width: 100%;
+  height: 100%;
+  transition: filter 0.45s ease;
+}
+
+.stamp-item:hover .stamp-img {
+  filter: drop-shadow(0 18px 30px rgba(117, 5, 5, 0.18));
+}
+
+@media (min-width: 90rem) {
+  /* 1882: five 264px stamps, 280px pitch, centred on the viewport */
+  .stamp-stage {
+    width: 73.54%;
+    aspect-ratio: 1384 / 328;
+  }
+  .stamp-item {
+    width: 19.08cqw;
+    aspect-ratio: 264 / 328;
+  }
+  .stamp--era { --fx: -40.46cqw; --fy: 0cqw; }
+  .stamp--into { --fx: -20.23cqw; --fy: 0cqw; }
+  .stamp--juspay { --fx: 0cqw; --fy: 0cqw; }
+  .stamp--smartbeans { --fx: 20.23cqw; --fy: 0cqw; }
+  .stamp--chai { --fx: 40.46cqw; --fy: 0cqw; }
+}
+
+@media (max-width: 47.99rem) {
+  .stamp-scene { height: calc(100vh + 900px); margin-top: 3rem; }
+  .stamp-stage { width: 92%; aspect-ratio: 1120 / 980; }
+  .stamp-item { width: 40cqw; }
+  .stamp--into { --fx: -22cqw; --fy: -24cqw; }
+  .stamp--juspay { --fx: 22cqw; --fy: -24cqw; }
+  .stamp--chai { --fx: -22cqw; --fy: 2cqw; }
+  .stamp--era { --fx: 22cqw; --fy: 2cqw; }
+  .stamp--smartbeans { --fx: 0cqw; --fy: 28cqw; }
+}
+
+/* Footer spacing measured off the reference at 1882: the CTA paragraph
+   sits 16px from the top of the bone panel and runs 32 / 43.2, the giant
+   line is 165.8 / 198.964 in a 172px gutter, the signature 90px in. */
+.footer-cta { line-height: 1.35; }
+
+@media (min-width: 90rem) {
+  .footer-cta {
+    font-size: 32px;
+    line-height: 43.2px !important;
+    letter-spacing: -1.28px;
+    margin-top: 16px;
+  }
+  .footer-cta-big { margin-top: 76px; }
+  .footer-cta-big > span {
+    font-size: 165.803px !important;
+    line-height: 198.964px !important;
+    letter-spacing: -6.632px !important;
+  }
+  .footer-base {
+    margin-top: 82px;
+    padding-inline: 0 52px;
+  }
+}
+
+/* Header gutters at the xl breakpoint, measured off the reference at 1882:
+   the mark sits at 104px, the pill ends 52px from the right edge. */
+@media (min-width: 90rem) {
+  .hdr-shell {
+    max-width: none;
+    padding-left: 6.5rem;
+    padding-right: 3.25rem;
+  }
+  .hdr .hdr-pill {
+    height: 34px;
+    padding-inline: 3.3rem;
+  }
+}
+
+/* The header inverts to cream while the sky plate sits behind it. */
+html[data-sky="1"] .hdr {
+  color: #f7f6f1;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+}
+html[data-sky="1"] .hdr .hdr-pill {
+  background: #f7f6f1;
+  color: #750505;
+}
+html[data-sky="1"] .hdr .hdr-dots span {
+  background: #f7f6f1;
+}
+/* Hero stage — every number here was measured off the reference at
+   1280: a 1200 × 843 stage (title block plus the TV that hangs off the
+   bottom row), so positions and type sizes scale with the container. */
+.hero-stage {
+  position: relative;
+  width: 87.5%;
+  max-width: 1400px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.hero-line { display: block; text-align: center; }
+/* "Multidimensional" is a shade shorter than "Multidisciplinary", so line one
+   is nudged back out to the reference's exact ink width. */
+.hero-stretch { transform: scale(1.506, 1.72); }
+.hero-stretch-1 {
+  display: inline-block;
+  transform-origin: 0 0;
+  transform: scale(0.981, 1);
+}
+.hero-line-1 { font-size: clamp(2.5rem, 11.2vw, 4.9rem); }
+.hero-line-2 { font-size: clamp(1.85rem, 8vw, 3.4rem); }
+
+@media (min-width: 64rem) {
+  /* The reference lays the hero out inside a 1120px column on a 1280
+     viewport (80px gutters), so the stage is 87.5% wide and every type
+     size below is the measured pixel value divided by 1120. */
+  .hero-stage { aspect-ratio: 1120 / 850; }
+
+  .hero-line { text-align: left; }
+  .hero-line-1 {
+    position: absolute;
+    left: 9.73%;
+    top: 21.76%;
+    /* PP Writer 132.333px at 1280 */
+    font-size: 11.816cqw;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .hero-line-2 {
+    position: absolute;
+    left: 41.25%;
+    top: 39.65%;
+    /* PP Writer 95.251px at 1280 */
+    font-size: 8.504cqw;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .hero-smiley {
+    position: absolute;
+    /* clear of the final "l" of "Multidimensional" (ink ends at 92.6%) */
+    left: 93.3%;
+    top: 21.25%;
+    width: 7.4%;
+  }
+  .hero-note {
+    position: absolute;
+    left: 89.3%;
+    top: 33.76%;
+    width: 12%;
+    margin: 0;
+    /* PP Writer 16.67px at 1280 */
+    font-size: 1.489cqw;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .hero-copy {
+    position: absolute;
+    left: 20.4%;
+    top: 45.3%;
+    width: 18.66%;
+    margin: 0;
+    font-size: 1.489cqw;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-align: right;
+  }
+  .hero-cats {
+    position: absolute;
+    left: 14%;
+    right: 8.9%;
+    bottom: 13%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .hero-tv { width: 31.3cqw; margin: 0; }
+  .hero-cat { font-size: 4.286cqw; line-height: 1.1; letter-spacing: -0.04em; }
+  /* the two hand-drawn rules the reference threads between the categories */
+  .hero-cats > a { position: relative; }
+  .hero-cats > a:nth-of-type(1)::after,
+  .hero-cats > a:nth-of-type(2)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -0.62em;
+    width: 1px;
+    height: 1.58em;
+    background: currentColor;
+    transform: translateY(-50%) rotate(22deg);
+    opacity: 0.85;
+  }
+  .hero-cat-letter {
+    font-size: 1.071cqw;
+    line-height: 1;
+    align-self: flex-start;
+    margin-top: 0.55em;
+  }
+}
+
+/* The camera turns right around under the cursor: one full Y revolution with
+   real perspective, so it reads as the body swinging in the hand. */
+.camera-flip { perspective: 1500px; }
+
+.camera-flip-inner {
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 900ms cubic-bezier(0.5, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .camera-flip:hover .camera-flip-inner,
+  .camera-flip:focus-within .camera-flip-inner {
+    transform: rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-flip-inner { transition: none; }
+  .camera-flip:hover .camera-flip-inner { transform: none; }
+}
+
+.hand { font-family: var(--font-hand); font-weight: 500; }
+.deva { font-family: var(--font-deva); }
+
+.hairline {
+  border-color: color-mix(in oklab, var(--color-eastbay) 22%, transparent);
+}
+
+.link-u {
+  position: relative;
+  display: inline-block;
+}
+.link-u::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-u:hover::after, .link-u:focus-visible::after { transform: scaleX(0.18); }
+
+.arrow-u {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .arrow-u, a:hover > .arrow-u { transform: translate(0.18em, -0.18em); }
+
+/* ---------- stamp card ---------- */
+.stamp {
+  --s: 7px;
+  --s2: 14px;
+  background: var(--color-cream);
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    radial-gradient(circle at 50% 0, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 50% 100%, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 0 50%, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 100% 50%, transparent calc(var(--s) - 0.5px), #000 var(--s));
+  mask-image:
+    linear-gradient(#000, #000),
+    radial-gradient(circle at 50% 0, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 50% 100%, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 0 50%, transparent calc(var(--s) - 0.5px), #000 var(--s)),
+    radial-gradient(circle at 100% 50%, transparent calc(var(--s) - 0.5px), #000 var(--s));
+  -webkit-mask-size:
+    calc(100% - var(--s2)) calc(100% - var(--s2)),
+    var(--s2) var(--s2), var(--s2) var(--s2), var(--s2) var(--s2), var(--s2) var(--s2);
+  mask-size:
+    calc(100% - var(--s2)) calc(100% - var(--s2)),
+    var(--s2) var(--s2), var(--s2) var(--s2), var(--s2) var(--s2), var(--s2) var(--s2);
+  -webkit-mask-position: center, 0 0, 0 100%, 0 0, 100% 0;
+  mask-position: center, 0 0, 0 100%, 0 0, 100% 0;
+  -webkit-mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+.stamp-lg {
+  --s: 9px;
+  --s2: 18px;
+}
+/* ---------- grain ---------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* ---------- reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+/* React owns data-reveal; the client only appends data-in-reason, so hydration
+   never sees an unknown attribute and animations stop being killed mid-mount. */
+[data-reveal][data-in-reason] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- hero entrance (after the intro curtain) ---------- */
+.hero-anim {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+html[data-intro-done] .hero-anim {
+  animation: rise-in 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--rise-delay, 0) * 1ms);
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* parallax layers get their transform written every frame */
+[data-parallax][data-px] {
+  will-change: transform;
+}
+
+/* ---------- cursor ---------- */
+.cursor-pop {
+  animation: cursor-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes cursor-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- smooth scroll (lenis) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 34s) linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 26s linear infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-y { animation: float-y 7s ease-in-out infinite; }
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+.scanline { animation: scan 6s linear infinite; }
+
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: 0.15 } }
+.blink { animation: blink 1.6s steps(1, end) infinite; }
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.draw path, .draw circle, .draw line {
+  stroke-dasharray: var(--dash, 900);
+  stroke-dashoffset: var(--dash, 900);
+}
+/* Draw the marks only once the intro curtain is lifting. */
+html[data-intro-done] .draw path,
+html[data-intro-done] .draw circle,
+html[data-intro-done] .draw line {
+  animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--delay, 300ms);
+}
+
+/* ---------- menu ---------- */
+.menu-link {
+  transition: color 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-link:hover { transform: translateX(0.06em); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+.intro-word {
+  animation: intro-word 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes intro-word {
+  from { opacity: 0; transform: translateY(0.35em) rotate(-1.5deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+html[data-intro="seen"] [data-intro-overlay] {
+  display: none !important;
+}
+/* The xl hero is its own composition, not a scaled version of the 1280
+   one: at 1882 the title sits at 273/192 in a 153.7px face, "designer"
+   at 678/419, the note at 1612/318, the paragraph at 411/478. Every
+   number below is those measurements as a share of 1882 x 960. */
+@media (min-width: 90rem) {
+  .hero-section { padding-top: 0; }
+  .hero-stage {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1882 / 960;
+  }
+  .hero-line-1 {
+    left: 14.51%;
+    top: 20%;
+    font-size: 8.167cqw;
+    line-height: 1.1;
+  }
+  .hero-stretch-1 { transform: scale(1.143, 1); }
+  .hero-line-2 {
+    left: 36.03%;
+    top: 42.6%;
+    font-size: 10.028cqw;
+    line-height: 1.2;
+  }
+  .hero-stretch { transform: scale(1.104, 1.18); }
+  .hero-smiley {
+    left: 81.9%;
+    top: 21.25%;
+    width: 6.64%;
+  }
+  .hero-note {
+    left: 85.66%;
+    top: 33.13%;
+    width: 3.72%;
+    font-size: 0.886cqw;
+    border: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .hero-copy {
+    left: 21.84%;
+    top: 49.79%;
+    width: 11.16%;
+    font-size: 1.063cqw;
+    line-height: 1.1;
+  }
+  .hero-cats {
+    left: 22.95%;
+    right: 23.3%;
+    bottom: 2.4%;
+  }
+  .hero-tv { width: 41.5%; }
+  .hero-cats > a:nth-of-type(1) { font-size: 2.55cqw; }
+  .hero-cats > a:nth-of-type(2),
+  .hero-cats > a:nth-of-type(3) { font-size: 2.976cqw; }
+  .hero-cat-letter { font-size: 0.85cqw; }
+}
+
+
