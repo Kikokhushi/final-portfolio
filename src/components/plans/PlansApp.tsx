@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const T = {
   lime: "#D9F000",
@@ -227,7 +227,19 @@ function Avatar({ name, tint, size = 34 }: { name: string; tint: string; size?: 
 }
 
 export default function PlansApp() {
-  const [screen, setScreen] = useState<Screen>("splash");
+  /* ?screen=detail&tab=me opens the prototype straight on one screen, so a
+     single screen can be linked to, screenshotted or reviewed on its own. */
+  const initial = useMemo<Screen>(() => {
+    if (typeof window === "undefined") return "splash";
+    const wanted = new URLSearchParams(window.location.search).get("screen");
+    const known: Screen[] = [
+      "splash", "welcome", "phone", "otp", "age", "verify", "interests", "photo",
+      "budget", "location", "safety", "plans", "matches", "create", "inbox", "me",
+      "detail", "chat", "hosting", "settings", "blocked",
+    ];
+    return known.includes(wanted as Screen) ? (wanted as Screen) : "splash";
+  }, []);
+  const [screen, setScreen] = useState<Screen>(initial);
   const [plan, setPlan] = useState<Plan>(PLANS[0]);
   const [join, setJoin] = useState<Join>("open");
   const [joining, setJoining] = useState(false);
@@ -275,11 +287,11 @@ export default function PlansApp() {
 
   return (
     <>
-    <style>{`.plans-device{zoom:.56}@media(min-height:760px){.plans-device{zoom:.62}}@media(min-height:900px){.plans-device{zoom:.78}}@media(min-height:1000px){.plans-device{zoom:1}}body:has([data-plans-root]) .grain, body:has([data-plans-root]) .cursor, body:has([data-plans-root]) > header, body:has([data-plans-root]) > footer { display: none !important; }`}</style>
+    <style>{`.plans-device{zoom:.56}@media(min-height:700px){.plans-device{zoom:.62}}@media(min-height:820px){.plans-device{zoom:.78}}@media(min-height:940px){.plans-device{zoom:1}}body:has([data-plans-root]) .grain, body:has([data-plans-root]) .cursor, body:has([data-plans-root]) > header, body:has([data-plans-root]) > footer { display: none !important; }[data-plans-root] ::-webkit-scrollbar{width:0;height:0}[data-plans-root]{scrollbar-width:none}`}</style>
     <main data-plans-root style={{ background: T.ink }} className="fixed inset-0 z-[240] overflow-y-auto px-4 py-10 text-ink sm:py-16">
-      <div className="mx-auto max-w-[1100px]">
-        <header className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-12">
-          <div>
+      <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-14">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-12 lg:sticky lg:top-10 lg:mb-0 lg:flex-col lg:items-start lg:justify-start lg:gap-8">
+          <div className="lg:max-w-[38ch]">
             <p style={{ ...inter, color: T.lime }} className="text-[11px] font-semibold uppercase tracking-[0.24em]">
               Product prototype — v1
             </p>
@@ -290,7 +302,7 @@ export default function PlansApp() {
               Meet through plans, not profiles. Tap through the flow — every control on this page is live.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 lg:max-w-[420px]">
             {(["open", "pending", "approved", "declined", "full", "cancelled"] as Join[]).map((s) => (
               <button
                 key={s}
