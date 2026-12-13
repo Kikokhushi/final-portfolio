@@ -3,6 +3,7 @@ import type { ArtworkName } from "@/content/projects";
 type PosterProps = {
   name: ArtworkName;
   className?: string;
+  cover?: boolean;
 };
 
 const ink = "currentColor";
@@ -125,7 +126,7 @@ function Chai() {
         <path d="M12 14h104M12 28h84M12 42h96" stroke={ink} strokeWidth="2.5" />
         <circle cx="102" cy="72" r="12" fill={ink} />
       </g>
-      <text x="424" y="446" textAnchor="end" fill={ink} fontFamily="var(--font-mono)" fontSize="10" letterSpacing="3">PRINT / 2024</text>
+      <text x="414" y="446" textAnchor="end" fill={ink} fontFamily="var(--font-mono)" fontSize="10" letterSpacing="3">PRINT / 2024</text>
     </svg>
   );
 }
@@ -170,7 +171,104 @@ function Typewalk() {
         <path d="M0-26V26M-26 0H26" stroke={ink} strokeWidth="1" opacity="0.5" />
         <path d="M0-18 6 0 0 18-6 0Z" fill={ink} />
       </g>
-      <text x="424" y="446" textAnchor="end" fill={ink} fontFamily="var(--font-deva)" fontSize="13" letterSpacing="1">दिल्ली / 2026</text>
+      <text x="414" y="446" textAnchor="end" fill={ink} fontFamily="var(--font-deva)" fontSize="13" letterSpacing="1">दिल्ली / 2026</text>
+    </svg>
+  );
+}
+
+
+function Nimra() {
+  return (
+    <svg viewBox="0 0 480 480" className="h-full w-full" role="img" aria-label="Nimra poster artwork">
+      <rect width="480" height="480" fill="#f4efe3" />
+      <text x="62" y="52" fill="#2a211e" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3.4">
+        NIMRA SKIN / DELHI
+      </text>
+      <text x="418" y="52" textAnchor="end" fill="#2a211e" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3.4">
+        01
+      </text>
+      <path d="M62 68h356" stroke="#2a211e" strokeWidth="1" opacity="0.3" />
+
+      <ellipse cx="240" cy="308" rx="128" ry="34" fill="#efe6d2" />
+      <ellipse cx="240" cy="304" rx="128" ry="34" fill="#fffdf7" stroke="#2a211e" strokeWidth="1.4" />
+      <ellipse cx="240" cy="304" rx="104" ry="24" fill="#f2e9d5" />
+      <ellipse cx="240" cy="316" rx="46" ry="8" fill="rgba(42,33,30,0.10)" />
+
+      <rect x="214" y="188" width="52" height="116" rx="3" fill="url(#nimraTube)" stroke="rgba(42,33,30,0.22)" />
+      <rect x="226" y="174" width="28" height="16" rx="2" fill="#ddd0b6" stroke="rgba(42,33,30,0.18)" />
+      <rect x="226" y="236" width="28" height="34" fill="none" stroke="rgba(42,33,30,0.24)" />
+      <path d="M232 248h16M232 256h16" stroke="rgba(42,33,30,0.3)" strokeWidth="0.8" />
+      <path d="M232 264h10" stroke="rgba(42,33,30,0.3)" strokeWidth="0.8" />
+      <defs>
+        <linearGradient id="nimraTube" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#efe7d5" />
+          <stop offset="0.46" stopColor="#fdfaf0" />
+          <stop offset="1" stopColor="#e4d9c1" />
+        </linearGradient>
+      </defs>
+
+
+      <text x="240" y="412" textAnchor="middle" fill="#6b1a1d" fontFamily="var(--font-display)" fontSize="82" letterSpacing="-2">
+        nimra
+      </text>
+      <path d="M62 424h356" stroke="#2a211e" strokeWidth="1" opacity="0.3" />
+      <text x="62" y="450" fill="#2a211e" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3">
+        GULAB CREAM / 30 ML
+      </text>
+      <text x="418" y="450" textAnchor="end" fill="#2a211e" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3">
+        2026
+      </text>
+    </svg>
+  );
+}
+
+function Plans() {
+  return (
+    <svg viewBox="0 0 480 480" className="h-full w-full" role="img" aria-label="PLANS design system poster artwork">
+      <rect width="480" height="480" fill="#D9F000" />
+      <text x="62" y="50" fill="#151515" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3.2">
+        PRODUCT DESIGN / 2026
+      </text>
+      <text x="418" y="50" textAnchor="end" fill="#151515" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3.2">
+        DELHI
+      </text>
+      <path d="M62 66h356" stroke="#151515" strokeWidth="1" opacity="0.35" />
+
+      <text x="60" y="174" fill="#151515" fontFamily="var(--font-display)" fontSize="96" letterSpacing="-3">
+        PLANS
+      </text>
+      <text x="356" y="174" fill="#FF168B" fontFamily="var(--font-display)" fontSize="96" letterSpacing="-3">
+        ?
+      </text>
+
+      <g>
+        <rect x="62" y="208" width="164" height="128" rx="10" fill="#FFF7E8" stroke="#151515" strokeWidth="2" />
+        <rect x="76" y="222" width="62" height="10" rx="5" fill="#151515" opacity="0.85" />
+        <rect x="76" y="244" width="136" height="40" rx="6" fill="#151515" opacity="0.12" />
+        <rect x="76" y="296" width="50" height="20" rx="10" fill="#FF168B" />
+        <rect x="134" y="296" width="38" height="20" rx="10" fill="#151515" opacity="0.18" />
+      </g>
+
+      <g>
+        <rect x="240" y="208" width="178" height="128" rx="10" fill="#151515" />
+        <circle cx="272" cy="242" r="11" fill="#D9F000" />
+        <rect x="292" y="237" width="86" height="8" rx="4" fill="#FFF7E8" opacity="0.85" />
+        <rect x="292" y="252" width="58" height="7" rx="3.5" fill="#FFF7E8" opacity="0.4" />
+        <rect x="258" y="276" width="144" height="1" fill="#FFF7E8" opacity="0.2" />
+        <rect x="258" y="292" width="66" height="20" rx="10" fill="#FF168B" />
+        <rect x="332" y="292" width="40" height="20" rx="10" fill="#FFF7E8" opacity="0.16" />
+      </g>
+
+      <path d="M62 366h356" stroke="#151515" strokeWidth="1" opacity="0.35" />
+      <text x="62" y="398" fill="#151515" fontFamily="var(--font-display)" fontSize="25" letterSpacing="-0.5">
+        LESS SCROLLING.
+      </text>
+      <text x="62" y="426" fill="#151515" fontFamily="var(--font-display)" fontSize="25" letterSpacing="-0.5">
+        MORE STORIES.
+      </text>
+      <text x="418" y="426" textAnchor="end" fill="#151515" fontFamily="var(--font-mono)" fontSize="9.5" letterSpacing="3.2">
+        01 / 05
+      </text>
     </svg>
   );
 }
@@ -181,10 +279,21 @@ const posters: Record<ArtworkName, () => React.JSX.Element> = {
   sunbeam: Sunbeam,
   chai: Chai,
   typewalk: Typewalk,
+  nimra: Nimra,
+  plans: Plans,
 };
 
-export default function Poster({ name, className = "" }: PosterProps) {
+export default function Poster({ name, className = "", cover = false }: PosterProps) {
   const Art = posters[name] ?? Nukkad;
+  if (cover) {
+    return (
+      <div className={`relative overflow-hidden bg-mist text-eastbay ${className}`}>
+        <div className="absolute left-1/2 top-1/2 aspect-square h-full -translate-x-1/2 -translate-y-1/2">
+          <Art />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`overflow-hidden bg-mist text-eastbay ${className}`}>
       <Art />

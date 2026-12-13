@@ -48,3 +48,7 @@ tsconfig.tsbuildinfo
 
 .vercel
 .env*
+
+# local dev server log
+dev.log
+prod.log

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Poster from "@/components/artwork/Poster";
+import BeautyShowcase from "@/components/artwork/BeautyShowcase";
 import { getNextProject, getProject, projects } from "@/content/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -48,9 +49,22 @@ export default async function ProjectPage({ params }: Params) {
         </h1>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-eastbay/15 pb-8">
           <p className="deva text-[clamp(1.4rem,2.6vw,2rem)] text-eastbay/85">{project.hindi}</p>
-          <p className="mono-label text-eastbay/55">
-            {project.year} — Delhi, India
-          </p>
+          <div className="flex items-center gap-6">
+            <p className="mono-label text-eastbay/55">
+              {project.year} — Delhi, India
+            </p>
+            {project.liveHref ? (
+              <Link
+                href={project.liveHref}
+                className="mono-label inline-flex items-center gap-2 rounded-full border border-eastbay/30 px-4 py-2 transition-colors hover:bg-eastbay hover:text-cream"
+              >
+                Live prototype
+                <svg className="arrow-u h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5v5.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            ) : null}
+          </div>
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -76,7 +90,15 @@ export default async function ProjectPage({ params }: Params) {
       <div className="shell mt-12 sm:mt-16">
         <figure data-reveal suppressHydrationWarning>
           <div className="mx-auto max-w-[820px] border border-eastbay/15 bg-cream p-3 sm:p-5">
-            <Poster name={project.artwork} className="aspect-square w-full" />
+            {project.coverImage ? (
+              <img
+                src={project.coverImage}
+                alt={project.title + " — campaign still life"}
+                className="aspect-[4/3] w-full object-cover object-[50%_58%]"
+              />
+            ) : (
+              <Poster name={project.artwork} className="aspect-square w-full" />
+            )}
           </div>
           <figcaption className="mono-label mx-auto mt-3 flex max-w-[820px] justify-between gap-4 text-eastbay/45">
             <span>Cover — {project.title}</span>
@@ -84,6 +106,8 @@ export default async function ProjectPage({ params }: Params) {
           </figcaption>
         </figure>
       </div>
+
+      {project.showcase === "beauty" ? <BeautyShowcase /> : null}
 
       <div className="shell mt-16 sm:mt-24">
         {project.sections.map((section, sectionIndex) => (
@@ -94,7 +118,7 @@ export default async function ProjectPage({ params }: Params) {
           >
             <div className="sm:col-span-4">
               <p className="mono-label text-eastbay/45">
-                Fig. {String(sectionIndex + 1).padStart(2, "0")}
+                Fig. {String(sectionIndex + (project.showcase === "beauty" ? 9 : 1)).padStart(2, "0")}
               </p>
             </div>
             <div className="sm:col-span-8">

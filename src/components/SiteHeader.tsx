@@ -69,13 +69,13 @@ export default function SiteHeader() {
 
           <nav
             aria-label="Primary"
-            className="ml-auto hidden items-center gap-[3.4rem] md:flex"
+            className="hdr-nav ml-auto hidden items-center gap-[3.4rem] md:flex"
           >
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href === "/about" ? "/about" : item.href}
-                className="mono-label whitespace-nowrap transition-opacity duration-300 hover:opacity-60"
+                className="hdr-nav-link mono-label whitespace-nowrap"
               >
                 [ {item.label} ]
               </Link>

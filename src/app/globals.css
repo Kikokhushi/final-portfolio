@@ -281,8 +281,50 @@
   }
   .hdr .hdr-pill {
     height: 34px;
-    padding-inline: 3.3rem;
+    padding-inline: 2.2rem;
   }
+}
+
+/* Header type: the pill and the bracketed nav both need real letter
+   separation, otherwise the uppercase combined with the tight tracking
+   reads as one word. */
+.hdr-pill {
+  letter-spacing: 0.16em;
+  word-spacing: 0.34em;
+  transition:
+    background-color 0.35s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hdr-pill:hover,
+.hdr-pill:focus-visible {
+  transform: translateY(-1px);
+}
+
+.hdr-nav-link {
+  position: relative;
+  letter-spacing: 0.015em;
+  transition: color 0.35s ease;
+}
+.hdr-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.65;
+}
+.hdr-nav-link:hover,
+.hdr-nav-link:focus-visible {
+  color: var(--color-eastbay-deep);
+}
+.hdr-nav-link:hover::after,
+.hdr-nav-link:focus-visible::after {
+  transform: scaleX(1);
 }
 
 /* The header inverts to cream while the sky plate sits behind it. */
@@ -299,17 +341,49 @@ html[data-sky="1"] .hdr .hdr-pill {
 html[data-sky="1"] .hdr .hdr-dots span {
   background: #f7f6f1;
 }
-/* Hero stage — every number here was measured off the reference at
-   1280: a 1200 × 843 stage (title block plus the TV that hangs off the
-   bottom row), so positions and type sizes scale with the container. */
+/* ---------------------------------------------------------------
+   Hero — editorial masthead. On desktop the stage keeps the
+   1120 x 850 reference box and every size is expressed in cqw, but
+   the stage width is also capped by the viewport height so the whole
+   composition always clears 100svh. Below 64rem it reflows to a
+   centred column.
+   --------------------------------------------------------------- */
+.hero-section {
+  display: flex;
+  align-items: center;
+  padding-top: 68px;
+  padding-bottom: 2.5rem;
+  --hero-m: max(0px, calc((100vw - 1400px) / 2));
+}
+
 .hero-stage {
   position: relative;
   width: 87.5%;
   max-width: 1400px;
   margin-inline: auto;
   container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.35rem, 3vw, 2.25rem);
 }
 
+/* portrait mark */
+.hero-portrait {
+  order: 0;
+  display: flex;
+  aspect-ratio: 1;
+  width: clamp(58px, 9vw, 86px);
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-title {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
 .hero-line { display: block; text-align: center; }
 /* "Multidimensional" is a shade shorter than "Multidisciplinary", so line one
    is nudged back out to the reference's exact ink width. */
@@ -322,19 +396,84 @@ html[data-sky="1"] .hdr .hdr-dots span {
 .hero-line-1 { font-size: clamp(2.5rem, 11.2vw, 4.9rem); }
 .hero-line-2 { font-size: clamp(1.85rem, 8vw, 3.4rem); }
 
-@media (min-width: 64rem) {
-  /* The reference lays the hero out inside a 1120px column on a 1280
-     viewport (80px gutters), so the stage is 87.5% wide and every type
-     size below is the measured pixel value divided by 1120. */
-  .hero-stage { aspect-ratio: 1120 / 850; }
+/* "taking up projects" corner note */
+.hero-note {
+  order: 2;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-eastbay) 55%, transparent);
+  padding-bottom: 0.28rem;
+  letter-spacing: 0.012em;
+  line-height: 1.35;
+  text-align: center;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+.hero-note:hover {
+  color: var(--color-eastbay-deep);
+  border-bottom-color: var(--color-eastbay-deep);
+}
 
+.hero-copy {
+  order: 3;
+  margin: 0;
+  max-width: 34ch;
+  text-align: center;
+  letter-spacing: 0.012em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero-tv { order: 4; width: min(360px, 100%); margin: 0; }
+
+.hero-cats {
+  order: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.hero-cat {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  transition: opacity 0.35s ease;
+}
+.hero-cat:hover { opacity: 0.62; }
+.hero-cat-letter {
+  font-size: 0.7rem;
+  line-height: 1;
+  margin-top: 0.2em;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.hero-scroll { order: 6; display: none; }
+
+@media (min-width: 64rem) {
+  .hero-section {
+    min-height: 100svh;
+    padding-bottom: clamp(1rem, 2.5vh, 2rem);
+  }
+
+  /* width is driven by the height left under the header, then capped at
+     1400px — so the stage never pushes past a single viewport */
+  .hero-stage {
+    display: block;
+    width: min(87.5%, calc((100svh - 68px - 5rem) * 1120 / 850));
+    aspect-ratio: 1120 / 850;
+    gap: 0;
+  }
+
+  .hero-title { display: block; width: auto; }
   .hero-line { text-align: left; }
   .hero-line-1 {
     position: absolute;
     left: 9.73%;
     top: 21.76%;
-    /* PP Writer 132.333px at 1280 */
-    font-size: 11.816cqw;
+    /* PP Writer 132.333px at 1280, held at that ink size past 1440 */
+    font-size: clamp(132.34px, 11.816cqw, 153.7px);
     line-height: 1.2;
     letter-spacing: -0.04em;
   }
@@ -342,80 +481,141 @@ html[data-sky="1"] .hdr .hdr-dots span {
     position: absolute;
     left: 41.25%;
     top: 39.65%;
-    /* PP Writer 95.251px at 1280 */
-    font-size: 8.504cqw;
+    /* PP Writer 95.251px at 1280, held at that ink size past 1440 */
+    font-size: clamp(95.25px, 8.504cqw, 111.8px);
     line-height: 1.2;
     letter-spacing: -0.04em;
   }
-  .hero-smiley {
+
+  .hero-portrait {
     position: absolute;
-    /* clear of the final "l" of "Multidimensional" (ink ends at 92.6%) */
-    left: 93.3%;
+    /* clear of the final "l" of "Multidimensional" and inside the stage */
+    left: 92.6%;
     top: 21.25%;
     width: 7.4%;
+    margin: 0;
   }
+
   .hero-note {
     position: absolute;
-    left: 89.3%;
-    top: 33.76%;
-    width: 12%;
+    left: 87%;
+    /* clear of both the portrait above and the "l" of Multidimensional */
+    top: 44%;
+    width: 13%;
     margin: 0;
-    /* PP Writer 16.67px at 1280 */
     font-size: 1.489cqw;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    line-height: 1.35;
+    letter-spacing: 0.015em;
+    text-align: left;
   }
+
   .hero-copy {
     position: absolute;
-    left: 20.4%;
-    top: 45.3%;
-    width: 18.66%;
+    left: 9.73%;
+    top: 51%;
+    width: 24%;
     margin: 0;
-    font-size: 1.489cqw;
-    line-height: 1.1;
-    letter-spacing: -0.04em;
-    text-align: right;
+    text-align: left;
+    font-size: 1.5cqw;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+    max-width: none;
   }
+
+  .hero-tv {
+    position: absolute;
+    left: 50%;
+    /* sits a clear 28-32px under the descender of the "g" in designer */
+    top: var(--camera-top, 63.9%);
+    translate: -50% 0;
+    width: 23cqw;
+    margin: 0;
+  }
+
+  /* the three practice areas share one baseline right under the camera,
+     with no diagonal rules between them */
   .hero-cats {
     position: absolute;
-    left: 14%;
-    right: 8.9%;
-    bottom: 13%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0;
-    border: 0;
-    padding: 0;
+    left: 0;
+    right: 0;
+    bottom: 8.5%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: baseline;
+    gap: 2cqw;
+    width: auto;
     margin: 0;
+    padding: 0 1.6cqw;
+    border: 0;
   }
-  .hero-tv { width: 31.3cqw; margin: 0; }
-  .hero-cat { font-size: 4.286cqw; line-height: 1.1; letter-spacing: -0.04em; }
-  /* the two hand-drawn rules the reference threads between the categories */
-  .hero-cats > a { position: relative; }
-  .hero-cats > a:nth-of-type(1)::after,
-  .hero-cats > a:nth-of-type(2)::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -0.62em;
-    width: 1px;
-    height: 1.58em;
-    background: currentColor;
-    transform: translateY(-50%) rotate(22deg);
-    opacity: 0.85;
+  .hero-cat {
+    font-size: 4.286cqw;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    gap: 0.55cqw;
   }
+  .hero-cat:nth-child(1) { justify-self: start; }
+  .hero-cat:nth-child(2) { justify-self: center; }
+  .hero-cat:nth-child(3) { justify-self: end; }
   .hero-cat-letter {
     font-size: 1.071cqw;
     line-height: 1;
-    align-self: flex-start;
-    margin-top: 0.55em;
+    margin-top: 0.42em;
+    letter-spacing: 0.12em;
+    opacity: 0.65;
   }
+
+  /* the four dots tucked into the right margin, now with a job */
+  .hero-scroll {
+    position: absolute;
+    right: 0;
+    bottom: 0.4%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-scroll-label {
+    font-size: 1.02cqw;
+    letter-spacing: 0.16em;
+    opacity: 0.55;
+  }
+  .hero-scroll-dots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.22rem;
+  }
+  .hero-scroll-dot {
+    width: 2.5cqw;
+    height: 2.5cqw;
+    max-width: 4px;
+    max-height: 4px;
+    min-width: 3px;
+    min-height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.6;
+    animation: scroll-dot 2.6s ease-in-out infinite;
+  }
+  .hero-scroll-dot:nth-child(2) { animation-delay: 0.12s; }
+  .hero-scroll-dot:nth-child(3) { animation-delay: 0.24s; }
+  .hero-scroll-dot:nth-child(4) { animation-delay: 0.36s; }
 }
 
 /* The camera turns right around under the cursor: one full Y revolution with
    real perspective, so it reads as the body swinging in the hand. */
-.camera-flip { perspective: 1500px; }
+.camera-flip {
+  perspective: 1500px;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scroll-dot {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-dot { animation: none; opacity: 0.5; }
+}
 
 .camera-flip-inner {
   transform-style: preserve-3d;
@@ -428,6 +628,11 @@ html[data-sky="1"] .hdr .hdr-dots span {
   .camera-flip:hover .camera-flip-inner,
   .camera-flip:focus-within .camera-flip-inner {
     transform: rotateY(360deg);
+  }
+  /* a gentle lift and tilt so the camera reads as a hand-placed object */
+  .hero-tv:hover .camera-flip,
+  .hero-tv:focus-within .camera-flip {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.025);
   }
 }
 
@@ -537,14 +742,16 @@ html[data-intro-done] .hero-anim {
   animation: rise-in 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
   animation-delay: calc(var(--rise-delay, 0) * 1ms);
 }
+/* the entrance must not touch "transform": elements like the camera rely on
+   it to hold their place in the composition */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 48px, 0);
+    translate: 0 48px;
   }
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
   }
 }
 
@@ -668,34 +875,27 @@ html[data-intro="seen"] [data-intro-overlay] {
    one: at 1882 the title sits at 273/192 in a 153.7px face, "designer"
    at 678/419, the note at 1612/318, the paragraph at 411/478. Every
    number below is those measurements as a share of 1882 x 960. */
-@media (min-width: 90rem) {
-  .hero-section { padding-top: 0; }
+@media (min-width: 64rem) {
+  /* For compositions wider than 1400px the stage is capped at 1400 and the
+     leftover is turned into side margins: m = (100vw - 1400px) / 2. Every
+     percentage below is measured against the full viewport, so the stage's
+     own frame has to be rewritten once it stops centring at 1400. */
   .hero-stage {
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 1882 / 960;
+    max-width: 1650px;
+    width: max(87.5%, calc(100vw - 2 * var(--hero-m)), min(100vw, 1400px));
   }
   .hero-line-1 {
-    left: 14.51%;
-    top: 20%;
-    font-size: 8.167cqw;
-    line-height: 1.1;
+    left: var(--hero-m);
+    top: 21.76%;
   }
-  .hero-stretch-1 { transform: scale(1.143, 1); }
   .hero-line-2 {
-    left: 36.03%;
-    top: 42.6%;
-    font-size: 10.028cqw;
-    line-height: 1.2;
+    left: calc(var(--hero-m) + 36.91%);
+    top: 39.65%;
   }
-  .hero-stretch { transform: scale(1.104, 1.18); }
-  .hero-smiley {
-    left: 81.9%;
-    top: 21.25%;
-    width: 6.64%;
-  }
+  .hero-smiley { left: 81.9%; }
   .hero-note {
-    left: 85.66%;
+    left: auto;
+    right: 14.34%;
     top: 33.13%;
     width: 3.72%;
     font-size: 0.886cqw;
@@ -704,22 +904,84 @@ html[data-intro="seen"] [data-intro-overlay] {
     text-align: left;
   }
   .hero-copy {
-    left: 21.84%;
+    left: var(--hero-m);
     top: 49.79%;
-    width: 11.16%;
+    width: 24%;
     font-size: 1.063cqw;
     line-height: 1.1;
   }
-  .hero-cats {
-    left: 22.95%;
-    right: 23.3%;
-    bottom: 2.4%;
+  .hero-tv {
+    left: 39.1%;
+    top: 63.9%;
+    /* grows (and sits a little higher) with the plate so the three practice
+       areas never run into the camera */
+    width: clamp(23cqw, 55cqh, 25.4cqw);
+    margin-top: calc(-1 * max(0px, 55cqh - 23cqw) * 0.42);
   }
-  .hero-tv { width: 41.5%; }
-  .hero-cats > a:nth-of-type(1) { font-size: 2.55cqw; }
+  .hero-cats {
+    left: var(--hero-m);
+    right: var(--hero-m);
+    bottom: 2.6%;
+    top: auto;
+  }
+  .hero-scroll { right: 0; bottom: 0.4%; }
+  .hero-scroll-mirror {
+    position: absolute;
+    left: 0;
+    bottom: 0.4%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.02cqw;
+    letter-spacing: 0.16em;
+    opacity: 0.55;
+  }
+}
+
+/* >= 90rem: nothing extra, the rules above already hold the composition. */
+@media (min-width: 90rem) {
+  .hero-section { padding-top: 0; }
+  /* the 1882 plate is very nearly square; the composition itself is already
+     held by the 64rem rules above, only the frame gets taller here */
+  .hero-stage { aspect-ratio: 1882 / 960; }
+  .hero-stretch-1 { transform: scale(1.143, 1); }
+  .hero-stretch { transform: scale(1.104, 1.18); }
+  .hero-smiley { width: 6.64%; }
   .hero-cats > a:nth-of-type(2),
   .hero-cats > a:nth-of-type(3) { font-size: 2.976cqw; }
-  .hero-cat-letter { font-size: 0.85cqw; }
+}
+
+/* Beauty case study — drifting campaign strip */
+@keyframes beauty-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.beauty-strip {
+  animation: beauty-drift 58s linear infinite;
+  will-change: transform;
+}
+
+.beauty-strip:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beauty-strip { animation: none; }
 }
 
 
+
+/* Paper grain for drawn collateral (elevation, signage) so the drawings read as
+   printed artefacts next to the photography rather than as flat illustrations. */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}

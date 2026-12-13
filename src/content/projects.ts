@@ -1,5 +1,5 @@
-export type ProjectCategory = "Brands" | "Spaces" | "Stories";
-export type ArtworkName = "nukkad" | "mitti" | "sunbeam" | "chai" | "typewalk";
+export type ProjectCategory = "Interfaces" | "Brands" | "Spaces" | "Stories";
+export type ArtworkName = "nukkad" | "mitti" | "sunbeam" | "chai" | "typewalk" | "nimra" | "plans";
 
 export type ProjectSection = {
   heading: string;
@@ -22,10 +22,50 @@ export type Project = {
   hindi: string;
   accent: string;
   artwork: ArtworkName;
+  showcase?: "beauty";
+  coverImage?: string;
+  liveHref?: string;
   sections: ProjectSection[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "plans",
+    title: "PLANS?",
+    subtitle: "A going-out app for people who are done swiping",
+    category: "Interfaces",
+    tags: ["Product design", "UX", "Design system", "Prototype"],
+    year: "2026",
+    duration: "5W",
+    client: "Self-initiated",
+    scope: "IA, interaction design, visual system, clickable prototype",
+    intro:
+      "PLANS? is a mobile app for meeting people over things you were already going to do — a gig, a badminton court, a Sunday market. No profile grid, no swiping, no compatibility score. You pick a plan, the host approves you, and the conversation starts with a reason to be in the same room.",
+    hindi: "प्लान्स",
+    accent: "#D9F000",
+    artwork: "plans",
+    liveHref: "/plans",
+    sections: [
+      {
+        heading: "The feed is a list of things to do",
+        body:
+          "Every card is a real plan with a host, a time, a place and a hard cap on seats. Filtering happens on four things people actually decide with — interest, evening, area and budget — instead of a deck of faces. Nothing on the card is invented: if two seats are left, the card says two seats.",
+        caption: "Discover — plan cards and filters",
+      },
+      {
+        heading: "Approval instead of matching",
+        body:
+          "Joining a plan sends a request, not a match. The host sees who asked and why, then approves or declines; the meeting point stays hidden until someone is approved. It makes the app slower on purpose, and it is the reason a room full of strangers does not feel like a gamble.",
+        caption: "Join states — open, pending, approved, declined, full, cancelled",
+      },
+      {
+        heading: "A system built out of three colours",
+        body:
+          "Acid lime for the thing you should do, hot pink for the thing you want to do, ink for everything structural, on a warm cream app surface. Anton carries the campaign voice, Space Grotesk does the interface, Inter handles long copy. One raised pink button creates; every other action stays flat and quiet.",
+        caption: "Design system — colour, type, components",
+      },
+    ],
+  },
   {
     slug: "nukkad",
     title: "Nukkad",
@@ -175,7 +215,44 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "delhi-type-walk",
+    slug: "nimra",
+    title: "Nimra",
+    subtitle: "A clean skincare range, sold from one small shop in Delhi",
+    category: "Brands",
+    tags: ["Brand identity", "Packaging", "Art direction", "Retail"],
+    year: "2026",
+    duration: "6W",
+    client: "Nimra Skin",
+    scope: "Identity, packaging, art direction, retail interior, website",
+    intro:
+      "Nimra is a three-product skincare range built on rose, cucumber and citrus — cold water, fruit, and very little else. The identity is one lowercase wordmark set enormous over photography, three colours that behave like ingredients, and a small shop on a Hauz Khas lane that carries the whole brand on its own.",
+    hindi: "\u0928\u093f\u092e\u0930\u093e",
+    accent: "#7fa9b4",
+    artwork: "nimra",
+    showcase: "beauty",
+    coverImage: "/images/nimra/serum.jpg",
+    sections: [
+      {
+        heading: "One wordmark, set very large",
+        body:
+          "The whole identity is the word: lowercase, one weight, tracked slightly tight, dropped onto photography at a size that stops being polite. There is no monogram, no pattern, no second typeface for display. Where most beauty brands build a system of marks, Nimra repeats a single line of type until it becomes the mark.",
+        caption: "Wordmark on campaign photography",
+      },
+      {
+        heading: "A palette that behaves like ingredients",
+        body:
+          "Cold water, cucumber, citrus, and the paper everything is wrapped in. Four flat colours, no gradients — each one given a job instead of a mood: aqua for anything cold or wet, sage for cartons and bags, lemon for caps and seals, paper for every surface in between.",
+        caption: "Colour system — four flats, one paper",
+      },
+      {
+        heading: "The shop carries the brand",
+        body:
+          "A 240 sq ft room with one counter, a window and a striped awning. The wordmark is painted directly onto the plaster, the window is dressed with three products on a single plinth, and the only colour in the room is the packaging itself.",
+        caption: "Storefront — Hauz Khas, Delhi",
+      },
+    ],
+  },
+  {    slug: "delhi-type-walk",
     title: "Delhi Type Walk",
     subtitle: "A self-initiated survey of shopfront lettering",
     category: "Stories",
@@ -213,7 +290,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const categories: ProjectCategory[] = ["Brands", "Spaces", "Stories"];
+export const categories: ProjectCategory[] = ["Interfaces", "Brands", "Spaces", "Stories"];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

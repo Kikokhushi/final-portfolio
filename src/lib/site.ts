@@ -23,8 +23,8 @@ export const site = {
     { label: "Instagram", short: "INSTAGRAM", href: "https://www.instagram.com/khushi" },
   ],
   categories: [
-    { letter: "A", label: "Brands", href: "/#work", note: "Identity, packaging, art direction" },
-    { letter: "B", label: "Spaces", href: "/#work", note: "Interiors, signage, wayfinding" },
+    { letter: "A", label: "Interfaces", href: "/#work", note: "Digital products, UI/UX, front-end" },
+    { letter: "B", label: "Brands", href: "/#work", note: "Identity, packaging, art direction" },
     { letter: "C", label: "Stories", href: "/#work", note: "Editorial, type, experiments" },
   ],
 } as const;
